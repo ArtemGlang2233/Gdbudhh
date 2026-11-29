@@ -330,6 +330,18 @@ button{touch-action:manipulation}
 .gx-prev{padding:12px;margin:8px 0;border-radius:14px;background:#1c1c1e;border:1px solid rgba(255,255,255,.07);font-size:12px;color:#aab;line-height:1.5}
 .gx-hrow{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.07);font-size:12px}.gx-hrow small{color:#9998b1}
 </style>
+<style id="gx-perf">
+/* производительность: без вечных анимаций на каждой карточке и без отрисовки того, что вне экрана */
+.g-emoji{animation:none!important;filter:none!important}
+.gcard,.inv-grid>*,.gx-gift{content-visibility:auto;contain-intrinsic-size:auto 230px}
+.gcard{contain:layout paint}
+.sheet-bd,.tc-bd,.gx-sheet-bd{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.g-art img,.g-img{content-visibility:visible}
+input::placeholder{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.field input,.qs-search input{text-overflow:ellipsis}
+html{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -353,7 +365,7 @@ button{touch-action:manipulation}
       <div class="intro"><span class="eyebrow">ТВОЁ ПРОСТРАНСТВО КОЛЛЕКЦИОНЕРА</span><h1>Открой свой <em>next drop.</em></h1></div>
       <div class="qs" id="qs">
         <div class="qs-row">
-          <label class="qs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="Быстрый поиск"></label>
+          <label class="qs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="Поиск"></label>
           <button class="qs-round" id="qsActivity" aria-label="Активность"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-5 4 10 2.5-5H21"/></svg></button>
           <button class="qs-round" id="qsLayout" aria-label="Вид"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4.5" width="16" height="6.5" rx="2.5"/><rect x="4" y="13" width="16" height="6.5" rx="2.5"/></svg></button>
           <button class="qs-round" id="qsToggle" aria-label="Свернуть фильтры"><svg class="cv big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -377,10 +389,10 @@ button{touch-action:manipulation}
       <!-- ЗВЁЗДЫ -->
       <div class="tab-panel active" id="panel-stars">
         <h2 class="field-title" style="margin-top:6px">Получатель</h2>
-        <label class="field" id="starsRecipientField"><svg class="fi-plane" viewBox="0 0 24 24"><path d="M21.5 3L2.8 10.4c-.8.3-.8 1.4 0 1.7l4.7 1.6 1.8 5.7c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.6.4 1.4.1 1.6-.6L22.9 4.3c.2-.9-.6-1.6-1.4-1.3zM8.6 13l9.5-6.2-7.3 7.6-.3 3.1z"/></svg><input id="starsRecipient" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Введите ник пользователя Telegram..."></label>
+        <label class="field" id="starsRecipientField"><svg class="fi-plane" viewBox="0 0 24 24"><path d="M21.5 3L2.8 10.4c-.8.3-.8 1.4 0 1.7l4.7 1.6 1.8 5.7c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.6.4 1.4.1 1.6-.6L22.9 4.3c.2-.9-.6-1.6-1.4-1.3zM8.6 13l9.5-6.2-7.3 7.6-.3 3.1z"/></svg><input id="starsRecipient" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ник в Telegram"></label>
 
         <h2 class="field-title">Количество Telegram Звезд</h2>
-        <label class="field" id="starsQtyField"><svg class="ico" style="width:24px;height:24px"><use href="#i-star"/></svg><input id="starsQty" type="text" inputmode="numeric" autocomplete="off" placeholder="Введите число от 50 до 10000000"></label>
+        <label class="field" id="starsQtyField"><svg class="ico" style="width:24px;height:24px"><use href="#i-star"/></svg><input id="starsQty" type="text" inputmode="numeric" autocomplete="off" placeholder="От 50 до 10 000 000"></label>
         <div class="hint" id="starsHint" hidden style="display:none">За каждые 50 звезд <b>вы получите 1</b> <svg class="ico"><use href="#i-bonus"/></svg></div>
 
         <h2 class="field-title">Способ оплаты</h2>
@@ -396,7 +408,7 @@ button{touch-action:manipulation}
         <div class="info-card"><svg viewBox="0 0 24 24"><path d="M4 20L15 9M13.5 3.5v3M13.5 3.5M18.5 5l-2 2M20.5 10h-3M6 5l1.5 1.5M5 11l2 .5M10 4.5l.5 2"/></svg><span>Никаких KYC, никаких хлопот и проблем</span></div>
 
         <h2 class="field-title">Получатель</h2>
-        <label class="field" id="premRecipientField"><svg class="fi-plane" viewBox="0 0 24 24"><path d="M21.5 3L2.8 10.4c-.8.3-.8 1.4 0 1.7l4.7 1.6 1.8 5.7c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.6.4 1.4.1 1.6-.6L22.9 4.3c.2-.9-.6-1.6-1.4-1.3zM8.6 13l9.5-6.2-7.3 7.6-.3 3.1z"/></svg><input id="premRecipient" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Введите ник пользователя Telegram..."></label>
+        <label class="field" id="premRecipientField"><svg class="fi-plane" viewBox="0 0 24 24"><path d="M21.5 3L2.8 10.4c-.8.3-.8 1.4 0 1.7l4.7 1.6 1.8 5.7c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.6.4 1.4.1 1.6-.6L22.9 4.3c.2-.9-.6-1.6-1.4-1.3zM8.6 13l9.5-6.2-7.3 7.6-.3 3.1z"/></svg><input id="premRecipient" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ник в Telegram"></label>
 
         <h2 class="field-title">Выберите период</h2>
         <div class="period-list" id="periodList"></div>
@@ -760,7 +772,7 @@ function card(g,mode){
  var bot=mode==='mine'
   ?'<div class="g-bot"><button class="g-price sellb" data-sell="'+g.id+'">Продать</button>'+(window.GX_LIVE?'<button class="g-cart" data-wdn="'+g.id+'" aria-label="Вывести">⬆</button>':'')+'</div>'
   :'<div class="g-bot"><button class="g-price" aria-label="Цена">'+fmt(g.price)+GEM+'</button><button class="g-cart'+(inCart?' in':'')+'" data-add="'+g.id+'" aria-label="'+(inCart?'В корзине':'В корзину')+'">'+(inCart?CHECK:BASKET)+'</button></div>';
- return '<article class="gcard'+(g.isNew?' gnew':'')+'" data-product="'+g.id+'" style="--rc:'+(RC[g.rarity]||'#4a9bff')+'"><div class="g-art" style="'+aStyle(g)+'">'+chips(g)+(mode==='mine'?'':'<button class="favorite gc-fav'+(fav?' on':'')+(pop?' pop':'')+'" data-fav="'+g.id+'" aria-label="Избранное" aria-pressed="'+fav+'">'+(fav?'♥':'♡')+'</button>')+(g.img?'<img class="g-img" loading="lazy" src="'+esc(g.img)+'" alt="'+esc(g.name)+'" onerror="this.remove()">':'<span class="g-emoji">'+g.emoji+'</span>')+(cn?'<span class="g-coll">'+esc(cn)+'</span>':'')+(g.isNew?'<span class="g-new">NEW</span>':'')+'</div><div class="gc-info"><h3>'+esc(g.name)+'</h3><div class="g-row"><span class="g-num">#'+esc(g.num)+'</span>'+(h.length>1?'<span class="g-ch '+(ch>=0?'up':'dn')+'">'+(ch>=0?'▲':'▼')+' '+Math.abs(ch).toFixed(1)+'%</span>':'')+'</div></div>'+bot+'</article>';
+ return '<article class="gcard'+(g.isNew?' gnew':'')+'" data-product="'+g.id+'" style="--rc:'+(RC[g.rarity]||'#4a9bff')+'"><div class="g-art" style="'+aStyle(g)+'">'+chips(g)+(mode==='mine'?'':'<button class="favorite gc-fav'+(fav?' on':'')+(pop?' pop':'')+'" data-fav="'+g.id+'" aria-label="Избранное" aria-pressed="'+fav+'">'+(fav?'♥':'♡')+'</button>')+(g.img?'<img class="g-img" loading="lazy" decoding="async" src="'+esc(g.img)+'" alt="'+esc(g.name)+'" onerror="this.remove()">':'<span class="g-emoji">'+g.emoji+'</span>')+(cn?'<span class="g-coll">'+esc(cn)+'</span>':'')+(g.isNew?'<span class="g-new">NEW</span>':'')+'</div><div class="gc-info"><h3>'+esc(g.name)+'</h3><div class="g-row"><span class="g-num">#'+esc(g.num)+'</span>'+(h.length>1?'<span class="g-ch '+(ch>=0?'up':'dn')+'">'+(ch>=0?'▲':'▼')+' '+Math.abs(ch).toFixed(1)+'%</span>':'')+'</div></div>'+bot+'</article>';
 }
 function skeleton(){var s='';for(var i=0;i<6;i++)s+='<div class="gcard sk"><div class="g-art"></div><i></i><i class="s"></i><div class="g-bot"><i class="b"></i></div></div>';return s}
 
@@ -792,7 +804,9 @@ function addToCart(g){
  if(btn){btn.classList.add('in');btn.innerHTML=CHECK}
  fly(btn,g);
 }
-function toggleFav(id){favorites.has(id)?favorites.delete(id):favorites.add(id);renderProducts()}
+function toggleFav(id){var on=!favorites.has(id);on?favorites.add(id):favorites.delete(id);
+ var b=document.querySelectorAll('.gc-fav[data-fav="'+id+'"]');if(!b.length){renderProducts();return}
+ b.forEach(function(x){x.classList.toggle('on',on);x.textContent=on?'♥':'♡';x.setAttribute('aria-pressed',on)})}
 
 /* ---------- toast / sheet ---------- */
 var toastEl=document.createElement('div');toastEl.className='gx-toast';document.body.appendChild(toastEl);
@@ -1200,11 +1214,12 @@ function lsDraw(items){
  var buys=items.filter(function(e){return e.k==='sell'&&e.nft}).slice(0,14);
  var keys=buys.map(function(e){return e.t+':'+e.nft.id});
  if(!buys.length){box.innerHTML='<div class="ls-empty">Покупок пока нет</div>';lsSeen=new Set();return}
- box.innerHTML=buys.map(function(e,i){return lsTile(e,lsSeen&&!lsSeen.has(keys[i]))}).join('');
+ var ks=keys.join('|');if(box.dataset.k===ks)return;box.dataset.k=ks;
+    box.innerHTML=buys.map(function(e,i){return lsTile(e,lsSeen&&!lsSeen.has(keys[i]))}).join('');
  lsSeen=new Set(keys);
 }
 function lsLoad(){
- api('GET','/api/activity').then(function(r){lsDraw(r.items)}).catch(function(){
+ api('GET','/api/activity').then(function(r){window._gxAct=r.items;lsDraw(r.items)}).catch(function(){
   var ev=(st.events||[]).filter(function(e){return e.k==='buy'||e.k==='sell'}).map(function(e){var g=G(e.id);return g?{k:'sell',price:e.price,t:e.t,nft:{id:g.id,name:g.name,emoji:g.emoji,c1:g.c1,c2:g.c2,rarity:g.rarity}}:null}).filter(Boolean);
   lsDraw(ev);
  });
@@ -1490,10 +1505,10 @@ document.addEventListener('click',function(e){
 var _rp=window.renderProducts;window.renderProducts=function(){_rp();floorStrip()};
 var feed=['@aurora_dealer продал Aurora Mask','@north_trader выставил Frost Bear','@space_whale купил Ruby Orbit','@jade_hunter получил оффер на Jade Crown','@orbit_king выставил Solar Rocket','@moon_gifts купил Lunar Heart'],fi=0;
 function tick(){var s=document.querySelector('#gxLive span');if(!s)return;
- if(window.GX_LIVE){api('GET','/api/activity').then(function(r){var e=r.items.length?r.items[fi++%r.items.length]:null;s.textContent=e?e.txt+(e.price?' · '+fmt(e.price)+' GRAM':''):'Лента активности'}).catch(function(){s.textContent='Лента активности'});return}var g=products.length?products[Math.floor(Math.random()*products.length)]:null;
+ if(window.GX_LIVE){var it=window._gxAct||[],e=it.length?it[fi++%it.length]:null;s.textContent=e?e.txt+(e.price?' · '+fmt(e.price)+' GRAM':''):'Лента активности';return}var g=products.length?products[Math.floor(Math.random()*products.length)]:null;
  var t=g?feed[fi%feed.length].replace(/(Aurora Mask|Frost Bear|Ruby Orbit|Jade Crown|Solar Rocket|Lunar Heart)/,g.name)+' · '+fmt(g.price)+' GRAM':'Лента активности';fi++;
  s.style.animation='none';void s.offsetWidth;s.style.animation='';s.textContent=t}
-setTimeout(tick,500);setInterval(tick,4200);
+setTimeout(tick,500);setInterval(function(){if(!document.hidden)tick()},4200);
 
 /* ---------- LIVE: связь с сервером (включается, когда страницу отдаёт server.js) ---------- */
 var dev=new URLSearchParams(location.search).get('dev');
@@ -1509,6 +1524,7 @@ function toL(n){var g=mk(n.id,n.name,n.num,n.price,n.rarity,n.coll,n.emoji,n.c1,
 function liveSync(){
  return Promise.all([api('GET','/api/me'),api('GET','/api/listings')]).then(function(r){
   var me=r[0],ls=r[1].items;gxMe=me;st.balance=me.balance;updateBalance();
+   var sig=JSON.stringify([ls,me.items,me.ledger&&me.ledger.length,me.ledger&&me.ledger[0]]);if(sig===window._gxSig&&!gxStart)return;window._gxSig=sig;
   var fresh=[];if(gxKnown){me.items.forEach(function(n){if(!gxKnown.has(n.id)&&n.status==='listed')fresh.push(n.id)})}
   gxKnown=new Set(me.items.map(function(n){return n.id}));
   var ids=cart.map(function(g){return g.id}),newly=new Set(fresh);
@@ -1530,7 +1546,7 @@ var gxGifts=null,gxOne={},gxDepTick=null;
 function gxShort(a){a=String(a||'');return a.length>14?a.slice(0,6)+'…'+a.slice(-6):a}
 function gxDate(t){return t?new Date(t).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—'}
 function gxFind(id){var l=(gxGifts&&gxGifts.items)||[];for(var i=0;i<l.length;i++)if(l[i].id===+id)return l[i];return null}
-function gxLoadGifts(){return api('GET','/api/nft/my-gifts').then(function(r){gxGifts=r}).catch(function(e){gxGifts={items:[],pending:[],err:e.message}}).then(function(){if(document.querySelector('.gx-gifts'))refresh();invRender()})}
+function gxLoadGifts(){return api('GET','/api/nft/my-gifts').then(function(r){var k=JSON.stringify(r);if(k===window._gxGK&&gxGifts&&!gxGifts.err)throw {_same:1};window._gxGK=k;gxGifts=r}).then(function(){if(document.querySelector('.gx-gifts'))refresh();invRender()},function(e){if(e&&e._same)return;gxGifts={items:[],pending:[],err:e.message};window._gxGK='';if(document.querySelector('.gx-gifts'))refresh();invRender()})}
 function gxCard(g){
  var at=[g.model&&'Модель: '+g.model,g.backdrop&&'Фон: '+g.backdrop,g.symbol&&'Символ: '+g.symbol].filter(Boolean).join(' · '),b='';
  if(g.canList)b+='<button class="primary-btn" data-gx-sell="'+g.id+'">Продать</button>';
@@ -1955,26 +1971,40 @@ h1,h2,h3,.sp-head h2{letter-spacing:-.02em;font-weight:800}
  "Итого":"Total","Перейти к оформлению ↗":"Proceed to checkout ↗","Гость":"Guest",
  "Подключить кошелёк":"Connect wallet","Мои подарки":"My gifts","Настройки":"Settings"
  };
- let lang=localStorage.getItem('gatex_lang')||'ru';
+ let lang='ru';try{lang=localStorage.getItem('gatex_lang')||'ru'}catch(e){}
+ const R={};Object.keys(D).forEach(k=>{R[D[k]]=k});
+ /* Переводит только переданный узел (а не всю страницу) и ничего не пишет, если текст не изменился */
+ function walk(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{
+   const val=n.nodeValue.trim();if(!val)return;
+   if(lang==='en'){if(D[val]){n.__gatexOriginal=val;n.nodeValue=n.nodeValue.replace(val,D[val])}}
+   else if(n.__gatexOriginal){n.nodeValue=n.nodeValue.replace(val,n.__gatexOriginal);delete n.__gatexOriginal}
+   else if(R[val]){n.nodeValue=n.nodeValue.replace(val,R[val])}
+  });
+ }
  function translate(){
   document.documentElement.lang=lang;
   document.querySelectorAll('#langChips button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
-  const label=document.getElementById('langName');if(label)label.textContent=lang==='en'?'English':'Русский';
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
-  while(walker.nextNode())nodes.push(walker.currentNode);
-  nodes.forEach(n=>{
-   const val=n.nodeValue.trim();if(!val)return;
-   if(lang==='en'&&D[val]){n.__gatexOriginal=val;n.nodeValue=n.nodeValue.replace(val,D[val]);}
-   else if(lang==='ru'&&n.__gatexOriginal){n.nodeValue=n.nodeValue.replace(val,n.__gatexOriginal);delete n.__gatexOriginal;}
-   else if(lang==='ru'){const key=Object.keys(D).find(k=>D[k]===val);if(key)n.nodeValue=n.nodeValue.replace(val,key);}
-  });
+  const label=document.getElementById('langName'),want=lang==='en'?'English':'Русский';
+  /* раньше textContent переписывался при каждом проходе: это вызывало новое изменение DOM и бесконечный цикл (страница зависала) */
+  if(label&&label.textContent!==want)label.textContent=want;
+  walk(document.body);
  }
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-lang]');
-  if(b){lang=b.dataset.lang;localStorage.setItem('gatex_lang',lang);translate();}
+  if(b&&b.dataset.lang!==lang){lang=b.dataset.lang;try{localStorage.setItem('gatex_lang',lang)}catch(er){}translate();}
  });
  translate();
- new MutationObserver(()=>translate()).observe(document.body,{childList:true,subtree:true});
+ /* наблюдатель: только по добавленным узлам, пакетами (rAF) и только когда выбран не русский язык */
+ let queue=[],raf=0;
+ function flush(){raf=0;const q=queue;queue=[];if(lang!=='en')return;q.forEach(n=>{if(n&&n.isConnected)walk(n)})}
+ new MutationObserver(ms=>{
+  if(lang!=='en')return;
+  for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1)queue.push(n);else if(n.nodeType===3&&n.parentNode)queue.push(n.parentNode)}
+  if(queue.length&&!raf)raf=requestAnimationFrame(flush);
+ }).observe(document.body,{childList:true,subtree:true});
  const info=document.getElementById('gxRefInfo'),copy=document.getElementById('gxRefCopy');
  if(info&&typeof api==='function'){
   api('GET','/api/referrals').then(r=>{
